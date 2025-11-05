@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusClubs – College Club Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-100 to-blue-200 min-h-screen flex flex-col items-center py-10 transition-colors duration-500" id="body">
+
+  <!-- Dark Mode Toggle -->
+  <button onclick="toggleDarkMode()" class="absolute top-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-full hover:bg-gray-700 transition">
+     Toggle Dark Mode
+  </button>
+
+  <!-- Banner Image -->
+  <img src="C:\Users\user\OneDrive\Desktop\html\sece.webp"
+       alt="Campus Banner"
+       class="w-full max-w-4xl rounded-xl shadow mb-8" />
+
+  <h1 class="text-3xl font-bold text-blue-800 mb-6">🎓 CampusClubs – Registration Portal</h1>
+
+  <!-- Registration Section with Image -->
+  <div class="flex flex-col lg:flex-row items-center gap-8 w-full max-w-5xl">
+    <img src="C:\Users\user\OneDrive\Desktop\html\students.jpg"
+         alt="Student Illustration"
+         class="w-full lg:w-1/2 rounded-xl shadow-lg" />
+
+    <!-- Registration Form -->
+    <form id="clubForm" class="bg-white shadow-lg rounded-2xl p-6 w-full lg:w-1/2 grid grid-cols-1 gap-4">
+      <div>
+        <label class="block text-gray-700 font-semibold">Full Name</label>
+        <input type="text" id="name" required class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400" />
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-semibold">Department</label>
+        <input type="text" id="department" required class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400" />
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-semibold">Email</label>
+        <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400" />
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-semibold">Select Club</label>
+        <select id="club" title="Choose a club to explore your passion!" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400">
+          <option value="">-- Choose a Club --</option>
+          <option value=" Coding Club"> Coding Club</option>
+          <option value=" Robotics Club"> Robotics Club</option>
+          <option value=" Music Club"> Music Club</option>
+          <option value=" Photography Club"> Photography Club</option>
+          <option value=" Eco Club"> Eco Club</option>
+        </select>
+        <p class="text-sm text-gray-500 italic mt-1">Hover over club names to learn more.</p>
+      </div>
+
+      <button type="submit" class="bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition-all">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <!-- Success Message -->
+  <div id="successMessage" class="hidden mt-4 text-green-600 font-semibold text-center">
+     Registration successful!
+  </div>
+
+  <!-- Registered Students Section with Image -->
+  <div class="mt-10 w-full max-w-5xl">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4 text-center">📋 Registered Students</h2>
+
+    <img src="C:\Users\user\OneDrive\Desktop\html\campus.jpg"
+         alt="Campus Life"
+         class="w-full rounded-xl shadow mb-6" />
+
+    <table class="min-w-full bg-white rounded-xl overflow-hidden shadow">
+      <thead class="bg-blue-600 text-white">
+        <tr>
+          <th class="py-2 px-4 text-left">Name</th>
+          <th class="py-2 px-4 text-left">Department</th>
+          <th class="py-2 px-4 text-left">Email</th>
+          <th class="py-2 px-4 text-left">Club</th>
+        </tr>
+      </thead>
+      <tbody id="studentList" class="divide-y divide-gray-200">
+        <!-- Entries appear here dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 text-center text-gray-600 text-sm">
+    © 2025 CampusClubs. All rights reserved.
+  </footer>
+
+  <style>
+    #studentList tr:hover {
+      background-color: #f0f9ff;
+      transition: background-color 0.3s ease;
+    }
+    .dark-mode {
+      background: linear-gradient(to right, #1e293b, #334155);
+      color: white;
+    }
+    .dark-mode input,
+    .dark-mode select,
+    .dark-mode table {
+      background-color: #1e293b;
+      color: white;
+      border-color: #475569;
+    }
+    .dark-mode th {
+      background-color: #475569;
+    }
+  </style>
+
+  <script>
+    const form = document.getElementById("clubForm");
+    const studentList = document.getElementById("studentList");
+    const successMessage = document.getElementById("successMessage");
+    const body = document.getElementById("body");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const dept = document.getElementById("department").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const club = document.getElementById("club").value;
+
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+      if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address!");
+        return;
+      }
+
+      if (club === "") {
+        alert("Please select a club!");
+        return;
+      }
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="py-2 px-4">${name}</td>
+        <td class="py-2 px-4">${dept}</td>
+        <td class="py-2 px-4">${email}</td>
+        <td class="py-2 px-4">${club}</td>
+      `;
+      studentList.appendChild(row);
+
+      successMessage.classList.remove("hidden");
+      setTimeout(() => {
+        successMessage.classList.add("hidden");
+      }, 3000);
+
+      form.reset();
+    });
+
+    function toggleDarkMode() {
+      body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
